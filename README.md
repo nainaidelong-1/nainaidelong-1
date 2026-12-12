@@ -1,6 +1,6 @@
 ## Retrieval & LLM evaluation
 
-I work on Python tools for RAG and LLM evaluation. When a ranking looks wrong, I use small PyArrow tables to isolate the cause and turn the example into a regression test.
+I work on Python tools for RAG and LLM evaluation.
 
 [All pull requests](https://github.com/search?q=author%3Anainaidelong-1+is%3Apr&type=pullrequests) · [Merged contributions](https://github.com/search?q=author%3Anainaidelong-1+is%3Apr+is%3Amerged&type=pullrequests)
 
@@ -24,7 +24,7 @@ All eight regression cases I added failed before the fixes and passed afterward.
 <details>
 <summary>中文介绍</summary>
 
-我主要用 Python 做检索增强生成（RAG）和大模型评测相关的开发。排查排序问题时，我会用几行 PyArrow 数据复现异常，再把这个例子写成回归测试。
+我主要用 Python 做检索增强生成（RAG）和大模型评测相关的开发。
 
 **已合入 LanceDB**
 
