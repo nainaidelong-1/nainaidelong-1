@@ -1,41 +1,27 @@
-## Retrieval & LLM evaluation
+# Shaofeng Tan · 谭绍锋
 
-I work on Python tools for RAG and LLM evaluation.
+I study Control Engineering at Huazhong University of Science and Technology. My focus is LLM application and agent development, with an interest in agent tooling, retrieval, and evaluation.
 
-[All pull requests](https://github.com/search?q=author%3Anainaidelong-1+is%3Apr&type=pullrequests) · [Merged contributions](https://github.com/search?q=author%3Anainaidelong-1+is%3Apr+is%3Amerged&type=pullrequests)
+[Contact](mailto:m202674022@hust.edu.cn) · [中文介绍](#中文介绍)
 
-### Merged into [LanceDB](https://github.com/lancedb/lancedb)
+## Open source
 
-**[Multi-vector rank fusion · #5647](https://github.com/lancedb/lancedb/pull/5647)**
+My merged contributions to LanceDB's Python SDK cover two ranking edge cases. I added eight regression cases that failed before the fixes and passed afterward.
 
-RRF treated two documents with null row IDs as one. In my example, it gave the first document twice its score (`2/61`) and dropped the second. I made RRF and MRR reject null IDs before combining scores, even with deduplication off.
+- **Hybrid search** · Preserved zero as a valid score and kept results with explicit null scores at the end of the ranking, so a missing score no longer aborts the batch. [LanceDB #5646](https://github.com/lancedb/lancedb/pull/5646) · [Regression test](https://github.com/lancedb/lancedb/blob/20576775f4df1a05d2037f9338bf5349a4a08cb2/python/python/tests/test_rerankers.py#L1644-L1677)
+- **Multi-vector rank fusion** · Added null row ID validation to RRF and MRR to prevent different documents from sharing a fused score, including when deduplication is disabled. [LanceDB #5647](https://github.com/lancedb/lancedb/pull/5647) · [Regression test](https://github.com/lancedb/lancedb/blob/f7ca5a15b34b56bd3eef0ad8bf12762dd630afa2/python/python/tests/test_rerankers.py#L686-L693)
 
-**[Hybrid search · #5646](https://github.com/lancedb/lancedb/pull/5646)**
+Other proposals cover trace context for combined metrics in Opik and plugin credential error tests in Dify. [Opik #10343](https://github.com/comet-ml/opik/pull/10343) · [Dify #48404](https://github.com/langgenius/dify/pull/48404) · [All pull requests](https://github.com/search?q=author%3Anainaidelong-1+is%3Apr&type=pullrequests)
 
-One null score could break an entire batch of vector and full-text results. I made the reranker sort nulls last, preserve valid zero scores, and apply the fill penalty only when a document is missing from one result set.
+## Education
 
-All eight regression cases I added failed before the fixes and passed afterward. [Rank fusion tests](https://github.com/lancedb/lancedb/blob/f7ca5a15b34b56bd3eef0ad8bf12762dd630afa2/python/python/tests/test_rerankers.py#L686-L693) · [Hybrid search tests](https://github.com/lancedb/lancedb/blob/20576775f4df1a05d2037f9338bf5349a4a08cb2/python/python/tests/test_rerankers.py#L1644-L1677)
+- **Huazhong University of Science and Technology** · Control Engineering · Sep 2026–present
+- **China University of Geosciences (Wuhan)** · Bachelor's degree in Automation · Sep 2022–Jun 2026
 
-### Other proposals
+## 中文介绍
 
-- [Opik #10343](https://github.com/comet-ml/opik/pull/10343) · Forward the task span so metrics can access the same trace data whether they run alone or together.
-- [Dify #48404](https://github.com/langgenius/dify/pull/48404) · Test missing and deleted credentials through a real plugin controller and its tool lookup.
+我是谭绍锋，目前在华中科技大学学习控制工程，本科就读于中国地质大学（武汉）自动化专业。我关注大模型应用开发、Agent 工具链、检索与评测。
 
-<details>
-<summary>中文介绍</summary>
+我为 LanceDB 的 Python SDK 提交了两项已合并的修复，解决了混合检索遇到空分数时整批重排失败，以及不同文档因空行 ID 被分配到同一个融合分数的问题。两项改动共补充 8 个回归用例。 [混合检索 #5646](https://github.com/lancedb/lancedb/pull/5646) · [多向量重排 #5647](https://github.com/lancedb/lancedb/pull/5647)
 
-我主要用 Python 做检索增强生成（RAG）和大模型评测相关的开发。
-
-**已合入 LanceDB**
-
-- [多向量排序融合 #5647](https://github.com/lancedb/lancedb/pull/5647) · 不同文档的行 ID 都为空时，系统会把它们当作同一篇文档。在复现用例里，RRF 把两份分数都算给了第一篇，第二篇则被丢弃。我让 RRF 和 MRR 在合并分数前校验行 ID，即使关闭去重也拒绝空 ID。
-- [混合检索 #5646](https://github.com/lancedb/lancedb/pull/5646) · 向量检索和全文检索都有结果时，一个空分数就可能导致整批重排失败。我让空分数排在末尾，保留有效的零分，只在某一路未命中时使用填充值。
-
-这两项修复共新增 8 个回归用例，修复前全部失败，修复后全部通过。
-
-**其他提案**
-
-- [Opik #10343](https://github.com/comet-ml/opik/pull/10343) · 将任务的追踪信息传给组合评测中的各个指标，让它们能读取与单独评测时相同的数据。
-- [Dify #48404](https://github.com/langgenius/dify/pull/48404) · 通过真实的插件控制器和工具查找流程，验证凭据缺失和凭据已删除两种异常情况。
-
-</details>
+[邮箱联系](mailto:m202674022@hust.edu.cn)
