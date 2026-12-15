@@ -2,7 +2,7 @@
 
 I study Control Engineering at Huazhong University of Science and Technology. My focus is LLM application and agent development, with an interest in agent tooling, retrieval, and evaluation.
 
-[Contact](https://github.com/nainaidelong-1/nainaidelong-1/blob/main/CONTACT.md) · [中文介绍](#中文介绍)
+[Contact](https://github.com/surferttt/surferttt/blob/main/CONTACT.md) · [中文介绍](#中文介绍)
 
 ## Open source
 
@@ -11,7 +11,7 @@ My merged contributions to LanceDB's Python SDK cover two ranking edge cases. I 
 - **Hybrid search** · Preserved zero as a valid score and kept results with explicit null scores at the end of the ranking, so a missing score no longer aborts the batch. [LanceDB #5646](https://github.com/lancedb/lancedb/pull/5646) · [Regression test](https://github.com/lancedb/lancedb/blob/20576775f4df1a05d2037f9338bf5349a4a08cb2/python/python/tests/test_rerankers.py#L1644-L1677)
 - **Multi-vector rank fusion** · Added null row ID validation to RRF and MRR to prevent different documents from sharing a fused score, including when deduplication is disabled. [LanceDB #5647](https://github.com/lancedb/lancedb/pull/5647) · [Regression test](https://github.com/lancedb/lancedb/blob/f7ca5a15b34b56bd3eef0ad8bf12762dd630afa2/python/python/tests/test_rerankers.py#L686-L693)
 
-Other proposals cover trace context for combined metrics in Opik and plugin credential error tests in Dify. [Opik #10343](https://github.com/comet-ml/opik/pull/10343) · [Dify #48404](https://github.com/langgenius/dify/pull/48404) · [All pull requests](https://github.com/search?q=author%3Anainaidelong-1+is%3Apr&type=pullrequests)
+Other proposals cover trace context for combined metrics in Opik and plugin credential error tests in Dify. [Opik #10343](https://github.com/comet-ml/opik/pull/10343) · [Dify #48404](https://github.com/langgenius/dify/pull/48404) · [All pull requests](https://github.com/search?q=author%3Asurferttt+is%3Apr&type=pullrequests)
 
 ## Education
 
@@ -24,4 +24,4 @@ Other proposals cover trace context for combined metrics in Opik and plugin cred
 
 我为 LanceDB 的 Python SDK 提交了两项已合并的修复，解决了混合检索遇到空分数时整批重排失败，以及不同文档因空行 ID 被分配到同一个融合分数的问题。两项改动共补充 8 个回归用例。 [混合检索 #5646](https://github.com/lancedb/lancedb/pull/5646) · [多向量重排 #5647](https://github.com/lancedb/lancedb/pull/5647)
 
-[联系我](https://github.com/nainaidelong-1/nainaidelong-1/blob/main/CONTACT.md)
+[联系我](https://github.com/surferttt/surferttt/blob/main/CONTACT.md)
